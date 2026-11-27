@@ -106,6 +106,14 @@ for p in PROJECTS:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(p["name"])} — Нейроразбор</title>
 <meta name="description" content="{html.escape(p["lead"])}">
+<meta property="og:title" content="{html.escape(p["name"])} — {html.escape(p["title"])}">
+<meta property="og:description" content="{html.escape(p["lead"])}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://neurorazbor.vercel.app/p/{p["slug"]}.html">
+<meta property="og:image" content="https://neurorazbor.vercel.app/assets/og.png">
+<meta property="og:site_name" content="Нейроразбор">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://neurorazbor.vercel.app/p/{p["slug"]}.html">
 <meta name="theme-color" content="#0a0a0a">
 {head_fonts}<script>try{{var t=localStorage.getItem("nr-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 {style}

@@ -98,7 +98,12 @@ def handle(st, msg):
         rep = msg.get("reply_to_message")
         target = st["leads"].get(str(rep["message_id"])) if rep else None
         if not target:
-            call("sendMessage", chat_id=chat["id"], text="Чтобы ответить человеку, ответь (reply) на его заявку.")
+            # не ответ на заявку — это правка/заметка Михаила для агента
+            note = {"ts": msg.get("date"), "message_id": msg["message_id"], "text": text or msg.get("caption") or "",
+                    "reply_to_text": (rep or {}).get("text") or (rep or {}).get("caption") or ("[опрос] " + rep["poll"]["question"] if rep and rep.get("poll") else "")}
+            with open(HERE / "pravki.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(note, ensure_ascii=False) + "\n")
+            call("sendMessage", chat_id=chat["id"], text="Записал правку ✓ Агент увидит.", reply_to_message_id=msg["message_id"])
             return
         call("copyMessage", chat_id=target, from_chat_id=chat["id"], message_id=msg["message_id"])
         call("sendMessage", chat_id=chat["id"], text="Отправил ✓", reply_to_message_id=msg["message_id"])

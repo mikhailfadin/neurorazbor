@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Ruslan+Display&display=swap');
+:root{--parch:#e2dedb;--bone:#cdc6be;--ink:#1d1d1b;--char:#69645f;--ember:#c03f13}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:var(--parch);color:var(--ink);font-family:'PT Serif',serif;position:relative;-webkit-font-smoothing:antialiased}
+.disp{font-family:'Playfair Display',serif;font-weight:900;line-height:.78;letter-spacing:-.045em}
+.bar{position:absolute;left:48px;right:48px;top:30px;height:44px;border-bottom:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;font-size:20px}
+.bar b{font-family:'Ruslan Display',serif;font-weight:400;font-size:26px;letter-spacing:.02em}
+.badge{display:inline-block;background:var(--ember);color:var(--parch);border-radius:3px;padding:4px 10px;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply}
